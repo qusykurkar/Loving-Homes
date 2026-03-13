@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - Loving Homes</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #FF4A4A;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .logo span span {
+            color: #FF4A4A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2C3E50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #FF4A4A;
+        }
+
+        .nav-links .login-btn {
+            background-color: #FF4A4A;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .login-btn:hover {
+            background-color: #e03e3e;
+            color: white;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: white;
+            padding: 60px 20px 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-title p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Services Section */
+        .services-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.25);
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #FF4A4A, #ff8a8a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 20px rgba(255,74,74,0.3);
+        }
+
+        .service-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .service-card h3 {
+            font-size: 2rem;
+            color: #2C3E50;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .service-description {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .service-details {
+            background: #F7F9FC;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: right;
+        }
+
+        .service-details h4 {
+            color: #FF4A4A;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid #FF4A4A20;
+            padding-bottom: 0.5rem;
+        }
+
+        .service-details ul {
+            list-style: none;
+        }
+
+        .service-details li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2C3E50;
+        }
+
+        .service-details i {
+            color: #FF4A4A;
+            font-size: 1.1rem;
+            min-width: 20px;
+        }
+
+        .service-benefits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .benefit-tag {
+            background: #e0e0e0;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: #2C3E50;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .benefit-tag i {
+            color: #FF4A4A;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #FF4A4A, #ff8a8a);
+            color: white;
+            border-radius: 40px;
+            margin: 2rem auto;
+            max-width: 1000px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #FF4A4A;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #2C3E50;
+            color: white;
+        }
+
+        .cta-btn i {
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C3E50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #FF4A4A;
+        }
+
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ffffff20;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .cta-section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Pawsome <span>Care</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html" class="active">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+                <a href="#" class="login-btn">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <h1>خدماتنا المتكاملة</h1>
+        <p>نقدم مجموعة شاملة من الخدمات المصممة خصيصاً لراحة وسعادة كلبك</p>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services-section">
+        <div class="services-grid">
+            <!-- خدمة المشي مع الكلاب -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-shoe-prints"></i>
+                </div>
+                <h3>🚶 المشي مع الكلاب</h3>
+                
+                <p class="service-description">
+                    خدمة مخصصة لأخذ كلبك في جولات مشي يومية منتظمة، لضمان حصوله على النشاط البدني 
+                    والتحفيز الذهني الذي يحتاجه. مثالية للكلاب النشطة التي تحتاج إلى exercise يومي.
+                </p>
+
+                <div class="service-details">
+                    <h4><i class="fas fa-check-circle"></i> ماذا نقدم؟</h4>
+                    <ul>
+                        <li><i class="fas fa-dog"></i> جولات مشي فردية أو جماعية (حسب رغبتك)</li>
+                        <li><i class="fas fa-clock"></i> مرونة في اختيار مدة الجولة (٣٠-٦٠ دقيقة)</li>
+                        <li><i class="fas fa-map-marked-alt"></i> اختيار مسارات آمنة وممتعة</li>
+                        <li><i class="fas fa-camera"></i> إرسال صور وتحديثات خلال الجولة</li>
+                        <li><i class="fas fa-tint"></i> توفير الماء ومستلزمات التنظيف</li>
+                    </ul>
+                </div>
+
+                <div class="service-benefits">
+                    <span class="benefit-tag"><i class="fas fa-heart"></i> نشاط بدني</span>
+                    <span class="benefit-tag"><i class="fas fa-smile"></i> تحسين المزاج</span>
+                    <span class="benefit-tag"><i class="fas fa-users"></i> تنشئة اجتماعية</span>
+                    <span class="benefit-tag"><i class="fas fa-brain"></i> تحفيز ذهني</span>
+                </div>
+            </div>
+
+            <!-- خدمة الزيارات المنزلية -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3>🏠 الزيارات المنزلية</h3>
+                
+                <p class="service-description">
+                    خدمة مثالية لأيام العمل الطويلة أو عندما تحتاج للتأكد من أن كلبك بخير. 
+                    نزور كلبك في منزله لنقدم له الرعاية والاهتمام في بيئته المألوفة.
+                </p>
+
+                <div class="service-details">
+                    <h4><i class="fas fa-check-circle"></i> ماذا نقدم؟</h4>
+                    <ul>
+                        <li><i class="fas fa-utensils"></i> تقديم الوجبات حسب الجدول المحدد</li>
+                        <li><i class="fas fa-bath"></i> تنظيف وتفريغ مكان الكلب</li>
+                        <li><i class="fas fa-gamepad"></i> وقت للعب والتدريب الخفيف</li>
+                        <li><i class="fas fa-pills"></i> إعطاء الأدوية إذا لزم الأمر</li>
+                        <li><i class="fas fa-video"></i> تقارير فيديو وصور يومية</li>
+                    </ul>
+                </div>
+
+                <div class="service-benefits">
+                    <span class="benefit-tag"><i class="fas fa-home"></i> في منزلك</span>
+                    <span class="benefit-tag"><i class="fas fa-calendar"></i> جدول مرن</span>
+                    <span class="benefit-tag"><i class="fas fa-heartbeat"></i> راحة البال</span>
+                    <span class="benefit-tag"><i class="fas fa-clock"></i> زيارات متعددة</span>
+                </div>
+            </div>
+
+            <!-- خدمة المبيت -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bed"></i>
+                </div>
+                <h3>🛏️ المبيت</h3>
+                
+                <p class="service-description">
+                    عندما تسافر أو تغيب لعدة أيام، نقدم لكلبك إقامة كاملة مع عائلات مضيفة مختارة بعناية. 
+                    سيحظى كلبك بكل الحب والرعاية في بيئة منزلية دافئة.
+                </p>
+
+                <div class="service-details">
+                    <h4><i class="fas fa-check-circle"></i> ماذا نقدم؟</h4>
+                    <ul>
+                        <li><i class="fas fa-bed"></i> مكان مريح للنوم في منزل آمن</li>
+                        <li><i class="fas fa-walk"></i> جولات مشي يومية منتظمة</li>
+                        <li><i class="fas fa-heart"></i> رعاية متواصلة ٢٤/٧</li>
+                        <li><i class="fas fa-comment-dots"></i> تحديثات مستمرة عبر الواتساب</li>
+                        <li><i class="fas fa-hand-holding-heart"></i> التعامل مع الحالات الخاصة</li>
+                    </ul>
+                </div>
+
+                <div class="service-benefits">
+                    <span class="benefit-tag"><i class="fas fa-home"></i> إقامة منزلية</span>
+                    <span class="benefit-tag"><i class="fas fa-clock"></i> رعاية مستمرة</span>
+                    <span class="benefit-tag"><i class="fas fa-couch"></i> راحة تامة</span>
+                    <span class="benefit-tag"><i class="fas fa-wifi"></i> تواصل دائم</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h2>استعد لرؤية كلبك سعيداً!</h2>
+            <p>اختر الخدمة المناسبة لكلبك وابحث عن أفضل مقدمي الخدمة</p>
+            <button class="cta-btn" onclick="window.location.href='choose-walker.html'">
+                <i class="fas fa-search"></i>
+                ابحث عن مقدم خدمة
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p style="opacity: 0.8; margin-bottom: 1rem;">نقدم أفضل رعاية لكلابك بثقة وأمان</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-section">
+                <h4>الخدمات</h4>
+                <a href="services.html#walking">المشي مع الكلاب</a>
+                <a href="services.html#visits">الزيارات المنزلية</a>
+                <a href="services.html#boarding">المبيت</a>
+            </div>
+            <div class="footer-section">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-phone"></i> ٠٧٨٩١٦٥٣٧٢</p>
+                <p><i class="fas fa-envelope"></i> info@pawsomecare.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> عمان، الأردن</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Loving Homes - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // أي وظائف إضافية إذا احتجناها مستقبلاً
+    </script>
+</body>
+</html>

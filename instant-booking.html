@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز الفوري - Loving Homes</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #FF4A4A;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .logo span span {
+            color: #FF4A4A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2C3E50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #FF4A4A;
+        }
+
+        .nav-links .login-btn {
+            background-color: #FF4A4A;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .login-btn:hover {
+            background-color: #e03e3e;
+            color: white;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: white;
+            padding: 60px 20px 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-title p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Booking Container */
+        .booking-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        /* Main Booking Form */
+        .booking-main {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.1s both;
+        }
+
+        .booking-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .booking-header i {
+            font-size: 2rem;
+            color: #FF4A4A;
+        }
+
+        .booking-header h2 {
+            color: #2C3E50;
+            font-size: 1.8rem;
+        }
+
+        .booking-details {
+            margin-bottom: 2rem;
+        }
+
+        .detail-item {
+            background: #F7F9FC;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detail-item i {
+            font-size: 1.5rem;
+            color: #FF4A4A;
+            width: 40px;
+        }
+
+        .detail-content {
+            flex: 1;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.2rem;
+        }
+
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2C3E50;
+        }
+
+        /* Map */
+        .map-container {
+            border-radius: 15px;
+            height: 300px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Time Selection */
+        .time-section {
+            margin-bottom: 2rem;
+        }
+
+        .time-section h3 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .time-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .time-slot {
+            background: #F7F9FC;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .time-slot:hover {
+            border-color: #FF4A4A;
+            background: #FFE5E5;
+        }
+
+        .time-slot.selected {
+            background: #FF4A4A;
+            color: white;
+            border-color: #FF4A4A;
+        }
+
+        /* Walker Selection */
+        .walker-section {
+            margin-bottom: 2rem;
+        }
+
+        .walker-section h3 {
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .walker-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .walker-option:hover {
+            border-color: #FF4A4A;
+            background: #FFF0F0;
+        }
+
+        .walker-option.selected {
+            border-color: #FF4A4A;
+            background: #FFE5E5;
+        }
+
+        .walker-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #FF4A4A;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .walker-img:hover {
+            transform: scale(1.1);
+        }
+
+        .walker-info {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .walker-name {
+            font-weight: 600;
+            color: #2C3E50;
+            margin-bottom: 0.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .walker-name i {
+            color: #FF4A4A;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .walker-rating {
+            color: #FFC107;
+            font-size: 0.9rem;
+        }
+
+        .walker-price {
+            color: #FF4A4A;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Booking Sidebar */
+        .booking-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.2s both;
+            height: fit-content;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-header i {
+            font-size: 3rem;
+            color: #FF4A4A;
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-header h3 {
+            color: #2C3E50;
+            font-size: 1.5rem;
+        }
+
+        .price-breakdown {
+            margin-bottom: 2rem;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .price-item.total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2C3E50;
+            border-bottom: none;
+        }
+
+        .price-item.total .price {
+            color: #FF4A4A;
+        }
+
+        .confirm-btn {
+            background: linear-gradient(135deg, #FF4A4A, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .confirm-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,74,74,0.4);
+        }
+
+        .secure-badge {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .secure-badge i {
+            color: #27ae60;
+            margin-left: 0.3rem;
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            left: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f5f5f5;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: #FF4A4A;
+            background: #FFE5E5;
+            transform: rotate(90deg);
+        }
+
+        .modal-walker-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border: 4px solid #FF4A4A;
+            padding: 3px;
+        }
+
+        .modal h2 {
+            text-align: center;
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .modal-rating {
+            text-align: center;
+            color: #FFC107;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-rating span {
+            color: #666;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .modal-info {
+            background: #F7F9FC;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+        }
+
+        .modal-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal-info-item i {
+            width: 30px;
+            color: #FF4A4A;
+            font-size: 1.3rem;
+        }
+
+        .modal-info-item .label {
+            font-weight: 600;
+            color: #2C3E50;
+            min-width: 110px;
+        }
+
+        .modal-info-item .value {
+            color: #666;
+            flex: 1;
+        }
+
+        .modal-bio {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #FFE5E5;
+            margin: 1.5rem 0;
+        }
+
+        .modal-bio strong {
+            color: #FF4A4A;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-bio p {
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .modal-services {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .modal-service-tag {
+            background: #FF4A4A;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn.select {
+            background: #FF4A4A;
+            color: white;
+        }
+
+        .modal-btn.select:hover {
+            background: #e03e3e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,74,74,0.3);
+        }
+
+        .modal-btn.close {
+            background: #e0e0e0;
+            color: #2C3E50;
+        }
+
+        .modal-btn.close:hover {
+            background: #ccc;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C3E50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #FF4A4A;
+        }
+
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ffffff20;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 992px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .time-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 5% auto;
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Pawsome <span>Care</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+                <a href="#" class="login-btn">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <h1>الحجز الفوري</h1>
+        <p>أكمل بيانات الحجز وسنقوم بتأكيده فوراً</p>
+    </div>
+
+    <!-- Booking Section -->
+    <section class="booking-container">
+        <!-- Main Booking Form -->
+        <div class="booking-main">
+            <div class="booking-header">
+                <i class="fas fa-calendar-check"></i>
+                <h2>تفاصيل الحجز</h2>
+            </div>
+
+            <!-- Booking Details Summary -->
+            <div class="booking-details">
+                <div class="detail-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="detail-content">
+                        <div class="detail-label">الموقع</div>
+                        <div class="detail-value" id="displayLocation">عمان، الأردن</div>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-dog"></i>
+                    <div class="detail-content">
+                        <div class="detail-label">نوع الخدمة</div>
+                        <div class="detail-value" id="displayService">المشي مع الكلاب</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.369191665385!2d35.90754091541912!3d31.96863158121952!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca1c6c4f0b1f1%3A0x1e4e5b7b8f9c0b0!2z2YXYs9mK2YEg2KfZhNmF2LnZhNin2YUg2KfZhNiz2YrYp9im2Kk!5e0!3m2!1sar!2sjo!4v1620000000000!5m2!1sar!2sjo"
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <!-- Time Selection -->
+            <div class="time-section">
+                <h3><i class="fas fa-clock"></i> اختر الوقت المناسب</h3>
+                <div class="time-grid">
+                    <div class="time-slot" onclick="selectTime(this)">٩:٠٠ ص</div>
+                    <div class="time-slot" onclick="selectTime(this)">١٠:٠٠ ص</div>
+                    <div class="time-slot" onclick="selectTime(this)">١١:٠٠ ص</div>
+                    <div class="time-slot" onclick="selectTime(this)">١٢:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">١:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٢:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٣:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٤:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٥:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٦:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٧:٠٠ م</div>
+                    <div class="time-slot" onclick="selectTime(this)">٨:٠٠ م</div>
+                </div>
+            </div>
+
+            <!-- Walker Selection -->
+            <div class="walker-section">
+                <h3><i class="fas fa-user-check"></i> اختر مقدم الخدمة</h3>
+                
+                <!-- أحمد محمد -->
+                <div class="walker-option" onclick="selectWalker(this, 'ahmed')">
+                    <img src="https://i.pravatar.cc/150?img=3" class="walker-img" onclick="event.stopPropagation(); showWalkerModal('ahmed')">
+                    <div class="walker-info" onclick="event.stopPropagation(); showWalkerModal('ahmed')">
+                        <div class="walker-name">
+                            أحمد محمد
+                            <i class="fas fa-info-circle" title="اضغط للمزيد من المعلومات"></i>
+                        </div>
+                        <div class="walker-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            (٥.٠)
+                        </div>
+                    </div>
+                    <div class="walker-price">١٦ د.أ</div>
+                </div>
+
+                <!-- سارة أحمد -->
+                <div class="walker-option" onclick="selectWalker(this, 'sara')">
+                    <img src="https://i.pravatar.cc/150?img=32" class="walker-img" onclick="event.stopPropagation(); showWalkerModal('sara')">
+                    <div class="walker-info" onclick="event.stopPropagation(); showWalkerModal('sara')">
+                        <div class="walker-name">
+                            سارة أحمد
+                            <i class="fas fa-info-circle" title="اضغط للمزيد من المعلومات"></i>
+                        </div>
+                        <div class="walker-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            (٤.٨)
+                        </div>
+                    </div>
+                    <div class="walker-price">١٨ د.أ</div>
+                </div>
+
+                <!-- محمد علي -->
+                <div class="walker-option" onclick="selectWalker(this, 'mohammed')">
+                    <img src="https://i.pravatar.cc/150?img=45" class="walker-img" onclick="event.stopPropagation(); showWalkerModal('mohammed')">
+                    <div class="walker-info" onclick="event.stopPropagation(); showWalkerModal('mohammed')">
+                        <div class="walker-name">
+                            محمد علي
+                            <i class="fas fa-info-circle" title="اضغط للمزيد من المعلومات"></i>
+                        </div>
+                        <div class="walker-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            (٥.٠)
+                        </div>
+                    </div>
+                    <div class="walker-price">٢٠ د.أ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Sidebar -->
+        <div class="booking-sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-receipt"></i>
+                <h3>ملخص الحجز</h3>
+            </div>
+
+            <div class="price-breakdown">
+                <div class="price-item">
+                    <span>قيمة الخدمة</span>
+                    <span class="price" id="servicePrice">١٦ د.أ</span>
+                </div>
+                <div class="price-item">
+                    <span>رسوم الخدمة</span>
+                    <span class="price" id="serviceFee">٢ د.أ</span>
+                </div>
+                <div class="price-item total">
+                    <span>الإجمالي</span>
+                    <span class="price" id="totalPrice">١٨ د.أ</span>
+                </div>
+            </div>
+
+            <button class="confirm-btn" onclick="confirmBooking()">
+                <i class="fas fa-check-circle"></i>
+                تأكيد الحجز
+            </button>
+
+            <div class="secure-badge">
+                <i class="fas fa-lock"></i>
+                معلوماتك آمنة ومشفرة
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Popup -->
+    <div id="walkerModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- المحتوى سيتم تعبئته بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p style="opacity: 0.8; margin-bottom: 1rem;">نقدم أفضل رعاية لكلابك بثقة وأمان</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-section">
+                <h4>الخدمات</h4>
+                <a href="services.html#walking">المشي مع الكلاب</a>
+                <a href="services.html#visits">الزيارات المنزلية</a>
+                <a href="services.html#boarding">المبيت</a>
+            </div>
+            <div class="footer-section">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-phone"></i> ٠٧٨٩١٦٥٣٧٢</p>
+                <p><i class="fas fa-envelope"></i> info@pawsomecare.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> عمان، الأردن</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Loving Homes - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات مقدمي الخدمة
+        const walkersData = {
+            ahmed: {
+                id: 'ahmed',
+                name: 'أحمد محمد',
+                image: 'https://i.pravatar.cc/150?img=3',
+                rating: 5.0,
+                reviews: 128,
+                price: 16,
+                experience: '٣ سنوات',
+                arrivalTime: '١٥-٢٠ دقيقة',
+                location: 'عمان - جبل عمان',
+                bio: 'خبير في التعامل مع جميع أنواع الكلاب. حاصل على شهادة في تدريب الكلاب وخبرة في رعاية الكلاب الكبيرة. أقدم خدمات المشي والزيارات المنزلية بحب واهتمام.',
+                services: ['المشي', 'الزيارات المنزلية']
+            },
+            sara: {
+                id: 'sara',
+                name: 'سارة أحمد',
+                image: 'https://i.pravatar.cc/150?img=32',
+                rating: 4.8,
+                reviews: 95,
+                price: 18,
+                experience: 'سنتان',
+                arrivalTime: '١٠-١٥ دقيقة',
+                location: 'عمان - عبدون',
+                bio: 'أخصائية رعاية الحيوانات الأليفة. متخصصة في العناية بالكلاب الصغيرة والمتوسطة. أقدم خدمات الزيارات المنزلية والمبيت في بيئة آمنة ومحبة.',
+                services: ['الزيارات المنزلية', 'المبيت']
+            },
+            mohammed: {
+                id: 'mohammed',
+                name: 'محمد علي',
+                image: 'https://i.pravatar.cc/150?img=45',
+                rating: 5.0,
+                reviews: 210,
+                price: 20,
+                experience: '٥ سنوات',
+                arrivalTime: '٢٠-٢٥ دقيقة',
+                location: 'عمان - الدوار السابع',
+                bio: 'مدرب كلاب محترف مع خبرة واسعة في التعامل مع الكلاب الكبيرة والنشيطة. أقدم جميع الخدمات بما فيها التدريب الخفيف والعناية الخاصة.',
+                services: ['المشي', 'الزيارات', 'المبيت', 'التدريب']
+            }
+        };
+
+        let selectedWalkerId = 'ahmed'; // تحديد أحمد افتراضياً
+
+        // تحميل البيانات من localStorage
+        window.addEventListener('load', function() {
+            const location = localStorage.getItem('bookingLocation') || 'عمان، الأردن';
+            const service = localStorage.getItem('bookingService') || 'walking';
+            const selectedWalker = localStorage.getItem('selectedWalker');
+            
+            document.getElementById('displayLocation').textContent = location;
+            
+            const serviceMap = {
+                'walking': 'المشي مع الكلاب',
+                'visits': 'الزيارات المنزلية',
+                'boarding': 'المبيت',
+                'all': 'جميع الخدمات'
+            };
+            document.getElementById('displayService').textContent = serviceMap[service] || service;
+            
+            // إذا كان هناك مقدم خدمة مختار مسبقاً
+            if (selectedWalker) {
+                if (selectedWalker.includes('أحمد')) selectWalkerByWalkerId('ahmed');
+                else if (selectedWalker.includes('سارة')) selectWalkerByWalkerId('sara');
+                else if (selectedWalker.includes('محمد')) selectWalkerByWalkerId('mohammed');
+            } else {
+                // تحديد أحمد افتراضياً
+                selectWalkerByWalkerId('ahmed');
+            }
+        });
+
+        function selectWalker(element, walkerId) {
+            // إزالة التحديد من جميع مقدمي الخدمة
+            document.querySelectorAll('.walker-option').forEach(el => {
+                el.classList.remove('selected');
+            });
+            // تحديد مقدم الخدمة الحالي
+            element.classList.add('selected');
+            
+            // تحديث السعر في ملخص الحجز
+            const price = walkersData[walkerId].price;
+            updatePrices(price);
+            
+            // تخزين المعرف
+            selectedWalkerId = walkerId;
+        }
+
+        function selectWalkerByWalkerId(walkerId) {
+            const walkerOption = document.querySelectorAll('.walker-option')[walkerId === 'ahmed' ? 0 : walkerId === 'sara' ? 1 : 2];
+            if (walkerOption) {
+                walkerOption.classList.add('selected');
+                updatePrices(walkersData[walkerId].price);
+                selectedWalkerId = walkerId;
+            }
+        }
+
+        function updatePrices(servicePrice) {
+            const fee = 2;
+            const total = servicePrice + fee;
+            
+            document.getElementById('servicePrice').textContent = servicePrice + ' د.أ';
+            document.getElementById('serviceFee').textContent = fee + ' د.أ';
+            document.getElementById('totalPrice').textContent = total + ' د.أ';
+        }
+
+        function selectTime(element) {
+            document.querySelectorAll('.time-slot').forEach(el => {
+                el.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+
+        function showWalkerModal(walkerId) {
+            const walker = walkersData[walkerId];
+            
+            // تقييم النجوم
+            const fullStars = Math.floor(walker.rating);
+            const hasHalfStar = walker.rating % 1 !== 0;
+            let starsHtml = '';
+            for (let i = 0; i < fullStars; i++) starsHtml += '<i class="fas fa-star"></i>';
+            if (hasHalfStar) starsHtml += '<i class="fas fa-star-half-alt"></i>';
+            
+            // الخدمات
+            const servicesHtml = walker.services.map(s => `<span class="modal-service-tag"><i class="fas fa-check"></i> ${s}</span>`).join(' ');
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <img src="${walker.image}" class="modal-walker-img">
+                <h2>${walker.name}</h2>
+                
+                <div class="modal-rating">
+                    ${starsHtml} (${walker.rating}) · <span>${walker.reviews} تقييم</span>
+                </div>
+                
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="label">الموقع:</span>
+                        <span class="value">${walker.location}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="label">وقت الوصول:</span>
+                        <span class="value">${walker.arrivalTime}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="label">الخبرة:</span>
+                        <span class="value">${walker.experience}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-tag"></i>
+                        <span class="label">السعر:</span>
+                        <span class="value" style="color: #FF4A4A; font-weight: 600;">${walker.price} د.أ / الساعة</span>
+                    </div>
+                </div>
+                
+                <div class="modal-services">
+                    ${servicesHtml}
+                </div>
+                
+                <div class="modal-bio">
+                    <strong>نبذة تعريفية</strong>
+                    <p>${walker.bio}</p>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="modal-btn select" onclick="selectFromModal('${walker.id}')">
+                        <i class="fas fa-check-circle"></i> اختيار هذا المقدم
+                    </button>
+                    <button class="modal-btn close" onclick="closeModal()">
+                        <i class="fas fa-times"></i> إغلاق
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('walkerModal').style.display = 'block';
+        }
+
+        function selectFromModal(walkerId) {
+            // تحديد مقدم الخدمة في القائمة
+            const walkerOptions = document.querySelectorAll('.walker-option');
+            const index = walkerId === 'ahmed' ? 0 : walkerId === 'sara' ? 1 : 2;
+            
+            walkerOptions.forEach(el => el.classList.remove('selected'));
+            walkerOptions[index].classList.add('selected');
+            
+            // تحديث السعر
+            updatePrices(walkersData[walkerId].price);
+            selectedWalkerId = walkerId;
+            
+            // إغلاق النافذة
+            closeModal();
+        }
+
+        function closeModal() {
+            document.getElementById('walkerModal').style.display = 'none';
+        }
+
+        function confirmBooking() {
+            const selectedTime = document.querySelector('.time-slot.selected');
+            
+            if (!selectedWalkerId) {
+                alert('الرجاء اختيار مقدم الخدمة أولاً');
+                return;
+            }
+            
+            if (!selectedTime) {
+                alert('الرجاء اختيار الوقت المناسب');
+                return;
+            }
+            
+            const walker = walkersData[selectedWalkerId];
+            const timeSlot = selectedTime.textContent;
+            
+            alert(`✅ تم تأكيد حجزك مع ${walker.name} في الساعة ${timeSlot}\nشكراً لثقتك بـ Loving Homes!`);
+            
+            // تخزين معلومات الحجز
+            localStorage.setItem('confirmedBooking', JSON.stringify({
+                walker: walker.name,
+                time: timeSlot,
+                price: walker.price,
+                total: walker.price + 2,
+                date: new Date().toLocaleDateString('ar-EG')
+            }));
+        }
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        window.onclick = function(event) {
+            const modal = document.getElementById('walkerModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

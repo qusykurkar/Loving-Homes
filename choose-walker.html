@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقدمو الخدمة - Loving Homes</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #FF4A4A;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .logo span span {
+            color: #FF4A4A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2C3E50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #FF4A4A;
+        }
+
+        .nav-links .login-btn {
+            background-color: #FF4A4A;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .login-btn:hover {
+            background-color: #e03e3e;
+            color: white;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: white;
+            padding: 60px 20px 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .page-title p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 2rem;
+        }
+
+        .filter-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .filter-item select:focus,
+        .filter-item input:focus {
+            outline: none;
+            border-color: #FF4A4A;
+        }
+
+        .filter-btn {
+            background: #FF4A4A;
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-btn:hover {
+            background: #e03e3e;
+            transform: translateY(-2px);
+        }
+
+        /* Walkers Grid */
+        .walkers-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .walker-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease;
+            animation-fill-mode: both;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .walker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+        }
+
+        .walker-card.selected {
+            border: 3px solid #FF4A4A;
+            background: #FFF9F9;
+        }
+
+        .walker-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #FF4A4A;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .walker-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #FF4A4A;
+            padding: 3px;
+            transition: transform 0.3s;
+        }
+
+        .walker-card:hover .walker-img {
+            transform: scale(1.05);
+        }
+
+        .walker-card h3 {
+            font-size: 1.5rem;
+            color: #2C3E50;
+            margin-bottom: 0.5rem;
+        }
+
+        .walker-location {
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+        }
+
+        .walker-location i {
+            color: #FF4A4A;
+        }
+
+        .rating {
+            color: #FFC107;
+            margin: 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .rating span {
+            color: #666;
+            margin-right: 0.3rem;
+        }
+
+        .experience {
+            background: #F7F9FC;
+            padding: 0.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        .services-offered {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .service-tag {
+            background: #e0e0e0;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #2C3E50;
+        }
+
+        .service-tag.walking { background: #FFE5E5; color: #FF4A4A; }
+        .service-tag.visits { background: #E5F0FF; color: #2C3E50; }
+        .service-tag.boarding { background: #E5FFE5; color: #27ae60; }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF4A4A;
+            margin: 1rem 0;
+        }
+
+        .price small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #999;
+        }
+
+        /* Confirm Button Container */
+        .confirm-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .confirm-booking-btn {
+            background: linear-gradient(135deg, #FF4A4A, #ff8a8a);
+            color: white;
+            border: none;
+            padding: 1.5rem 4rem;
+            border-radius: 80px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            box-shadow: 0 20px 40px rgba(255,74,74,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .confirm-booking-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(255,74,74,0.5);
+            background: linear-gradient(135deg, #ff6b6b, #ff4a4a);
+        }
+
+        .confirm-booking-btn i {
+            font-size: 2rem;
+        }
+
+        .confirm-booking-btn small {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* No selection message */
+        .no-selection-message {
+            background: white;
+            padding: 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 1rem;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .no-selection-message i {
+            color: #FF4A4A;
+            margin-left: 0.5rem;
+        }
+
+        /* Questionnaire Modal */
+        .questionnaire-modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .questionnaire-content {
+            background: white;
+            margin: 3% auto;
+            padding: 2.5rem;
+            border-radius: 40px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .questionnaire-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid #FF4A4A20;
+        }
+
+        .questionnaire-header i {
+            font-size: 3rem;
+            color: #FF4A4A;
+            margin-bottom: 1rem;
+        }
+
+        .questionnaire-header h2 {
+            color: #2C3E50;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .questionnaire-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            background: #F7F9FC;
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .form-section h3 {
+            color: #FF4A4A;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2C3E50;
+            font-weight: 600;
+        }
+
+        .form-group label i {
+            color: #FF4A4A;
+            margin-left: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #FF4A4A;
+            box-shadow: 0 0 0 4px rgba(255,74,74,0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input[type="radio"] {
+            width: auto;
+            accent-color: #FF4A4A;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: auto;
+            accent-color: #FF4A4A;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .questionnaire-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .questionnaire-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .questionnaire-btn.submit {
+            background: #FF4A4A;
+            color: white;
+        }
+
+        .questionnaire-btn.submit:hover {
+            background: #e03e3e;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,74,74,0.3);
+        }
+
+        .questionnaire-btn.cancel {
+            background: #e0e0e0;
+            color: #2C3E50;
+        }
+
+        .questionnaire-btn.cancel:hover {
+            background: #ccc;
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            max-width: 500px;
+            width: 90%;
+            animation: slideInSuccess 0.5s ease;
+            border: 4px solid #FF4A4A;
+            direction: rtl;
+        }
+        
+        @keyframes slideInSuccess {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -30%);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        .success-icon {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 1s infinite;
+        }
+        
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .success-content {
+            flex: 1;
+        }
+        
+        .success-content h3 {
+            color: #2C3E50;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .success-content p {
+            color: #666;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+        
+        .success-content strong {
+            color: #FF4A4A;
+            font-weight: 700;
+        }
+        
+        .success-note {
+            font-size: 0.9rem !important;
+            color: #999 !important;
+            margin-top: 0.5rem !important;
+        }
+        
+        .success-close {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #f5f5f5;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .success-close:hover {
+            background: #FF4A4A;
+            color: white;
+            transform: rotate(90deg);
+        }
+        
+        .success-close i {
+            font-size: 1.2rem;
+        }
+        
+        /* Overlay */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 3999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* Modal Popup for Walker Info */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 550px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            left: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f5f5f5;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            color: #FF4A4A;
+            background: #FFE5E5;
+            transform: rotate(90deg);
+        }
+
+        .modal-walker-img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            display: block;
+            border: 4px solid #FF4A4A;
+            padding: 3px;
+        }
+
+        .modal h2 {
+            text-align: center;
+            color: #2C3E50;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .modal-rating {
+            text-align: center;
+            color: #FFC107;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-rating span {
+            color: #666;
+            font-size: 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .modal-info {
+            background: #F7F9FC;
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+        }
+
+        .modal-info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-info-item:last-child {
+            border-bottom: none;
+        }
+
+        .modal-info-item i {
+            width: 30px;
+            color: #FF4A4A;
+            font-size: 1.3rem;
+        }
+
+        .modal-info-item .label {
+            font-weight: 600;
+            color: #2C3E50;
+            min-width: 110px;
+        }
+
+        .modal-info-item .value {
+            color: #666;
+            flex: 1;
+        }
+
+        .modal-bio {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #FFE5E5;
+            margin: 1.5rem 0;
+        }
+
+        .modal-bio strong {
+            color: #FF4A4A;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-bio p {
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+
+        .modal-services {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .modal-service-tag {
+            background: #FF4A4A;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modal-btn.select {
+            background: #FF4A4A;
+            color: white;
+        }
+
+        .modal-btn.select:hover {
+            background: #e03e3e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255,74,74,0.3);
+        }
+
+        .modal-btn.close {
+            background: #e0e0e0;
+            color: #2C3E50;
+        }
+
+        .modal-btn.close:hover {
+            background: #ccc;
+        }
+
+        .selected-walker-info {
+            background: #FF4A4A10;
+            padding: 1rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid #FF4A4A;
+        }
+
+        .selected-walker-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .page-title h1 {
+                font-size: 2.2rem;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+            }
+            
+            .filter-item {
+                width: 100%;
+            }
+            
+            .walkers-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .questionnaire-content {
+                margin: 2% auto;
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .questionnaire-footer {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                margin: 5% auto;
+                padding: 1.5rem;
+                width: 95%;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+            
+            .confirm-booking-btn {
+                font-size: 1.4rem;
+                padding: 1.2rem 2rem;
+                width: 100%;
+            }
+            
+            .confirm-booking-btn i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Pawsome <span>Care</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html" class="active">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+                <a href="#" class="login-btn">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-title">
+        <h1>مقدمو الخدمة</h1>
+        <p>اختر مقدم الخدمة المناسب لكلبك</p>
+    </div>
+
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-item">
+                <select id="serviceFilter">
+                    <option value="all">جميع الخدمات</option>
+                    <option value="walking">المشي مع الكلاب</option>
+                    <option value="visits">الزيارات المنزلية</option>
+                    <option value="boarding">المبيت</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <select id="ratingFilter">
+                    <option value="all">جميع التقييمات</option>
+                    <option value="5">٥ نجوم</option>
+                    <option value="4">٤ نجوم فأكثر</option>
+                </select>
+            </div>
+            <div class="filter-item">
+                <input type="text" id="locationFilter" placeholder="الموقع">
+            </div>
+            <button class="filter-btn" onclick="applyFilters()">
+                <i class="fas fa-search"></i> بحث
+            </button>
+        </div>
+    </section>
+
+    <section class="walkers-section" id="walkersGrid">
+        <!-- المحتوى سيتم تعبئته بالجافاسكريبت -->
+    </section>
+
+    <!-- زر تأكيد الحجز -->
+    <div class="confirm-container">
+        <button class="confirm-booking-btn" onclick="openQuestionnaire()">
+            <i class="fas fa-check-circle"></i>
+            تأكيد الحجز
+            <small>اختر مقدم الخدمة أولاً</small>
+        </button>
+        <div id="noSelectionMessage" class="no-selection-message" style="display: none;">
+            <i class="fas fa-info-circle"></i> الرجاء اختيار مقدم خدمة أولاً
+        </div>
+    </div>
+
+    <!-- Questionnaire Modal -->
+    <div id="questionnaireModal" class="questionnaire-modal">
+        <div class="questionnaire-content">
+            <div class="questionnaire-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>معلومات إضافية عن كلبك</h2>
+                <p>ساعدنا بمعرفة المزيد عن كلبك لنضمن له أفضل رعاية</p>
+            </div>
+
+            <form id="dogQuestionnaire">
+                <!-- معلومات الكلب -->
+                <div class="form-section">
+                    <h3><i class="fas fa-dog"></i> معلومات الكلب</h3>
+                    
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label><i class="fas fa-weight-scale"></i> وزن الكلب (كغم)</label>
+                            <input type="number" id="dogWeight" placeholder="مثال: 15" min="1" max="100" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-ruler"></i> حجم الكلب</label>
+                            <select id="dogSize" required>
+                                <option value="">اختر الحجم</option>
+                                <option value="small">صغير (أقل من ١٠ كغم)</option>
+                                <option value="medium">متوسط (١٠-٢٥ كغم)</option>
+                                <option value="large">كبير (٢٥-٤٥ كغم)</option>
+                                <option value="xlarge">كبير جداً (أكثر من ٤٥ كغم)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="two-columns">
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> عمر الكلب</label>
+                            <select id="dogAge" required>
+                                <option value="">اختر العمر</option>
+                                <option value="puppy">جرو (أقل من سنة)</option>
+                                <option value="young">صغير (١-٣ سنوات)</option>
+                                <option value="adult">بالغ (٣-٨ سنوات)</option>
+                                <option value="senior">كبير (أكثر من ٨ سنوات)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label><i class="fas fa-venus-mars"></i> جنس الكلب</label>
+                            <select id="dogGender" required>
+                                <option value="">اختر الجنس</option>
+                                <option value="male">ذكر</option>
+                                <option value="female">أنثى</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- السلوك والشخصية -->
+                <div class="form-section">
+                    <h3><i class="fas fa-heart"></i> السلوك والشخصية</h3>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-users"></i> كيف يتعامل كلبك مع الكلاب الأخرى؟</label>
+                        <select id="dogSocial" required>
+                            <option value="">اختر مستوى التفاعل</option>
+                            <option value="friendly">ودود ويحب اللعب مع الكلاب الأخرى</option>
+                            <option value="shy">خجول ويحتاج وقت للتأقلم</option>
+                            <option value="aggressive">يتوتر أو يظهر عدوانية مع الكلاب الأخرى</option>
+                            <option value="selective">يتعامل فقط مع كلاب معينة</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> كيف يتعامل كلبك مع الغرباء؟</label>
+                        <select id="dogHumanSocial" required>
+                            <option value="">اختر مستوى التفاعل</option>
+                            <option value="friendly">ودود ويحب الجميع</option>
+                            <option value="shy">خجول لكن يتقبل الاقتراب</option>
+                            <option value="protective">حذر أو وقائي</option>
+                            <option value="aggressive">يظهر عدوانية مع الغرباء</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-dog"></i> هل كلبك مدرب على الأوامر الأساسية؟</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="dogTraining" value="yes" id="trainingYes" required>
+                                <label for="trainingYes">نعم</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dogTraining" value="partial" id="trainingPartial">
+                                <label for="trainingPartial">بعض الأوامر</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dogTraining" value="no" id="trainingNo">
+                                <label for="trainingNo">لا</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-exclamation-triangle"></i> مخاوف أو مشاكل سلوكية</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fear_loud" value="fear_loud">
+                                <label for="fear_loud">يخاف من الأصوات العالية</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fear_strangers" value="fear_strangers">
+                                <label for="fear_strangers">يخاف من الغرباء</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="fear_otherDogs" value="fear_otherDogs">
+                                <label for="fear_otherDogs">يخاف من الكلاب الأخرى</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="pulls_leash" value="pulls_leash">
+                                <label for="pulls_leash">يشد بشدة أثناء المشي</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="jumps" value="jumps">
+                                <label for="jumps">يقفز على الناس</label>
+                            </div>
+                            <div class="checkbox-option">
+                                <input type="checkbox" id="barks" value="barks">
+                                <label for="barks">ينبح بكثرة</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الصحة والاحتياجات الخاصة -->
+                <div class="form-section">
+                    <h3><i class="fas fa-notes-medical"></i> الصحة والاحتياجات الخاصة</h3>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-pills"></i> هل يتناول كلبك أدوية بانتظام؟</label>
+                        <div class="radio-group">
+                            <div class="radio-option">
+                                <input type="radio" name="dogMedication" value="yes" id="medYes" required>
+                                <label for="medYes">نعم</label>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="dogMedication" value="no" id="medNo">
+                                <label for="medNo">لا</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="medicationDetails" style="display: none;">
+                        <label>تفاصيل الأدوية (النوع - الجرعة - الموعد)</label>
+                        <textarea id="medicationDetailsText" rows="3" placeholder="مثال: دواء للحساسية صباحاً ومساءً..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-exclamation-circle"></i> هل يعاني من أي أمراض أو حساسية؟</label>
+                        <textarea id="healthIssues" rows="3" placeholder="اذكر أي أمراض مزمنة أو حساسية أو احتياجات خاصة..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="questionnaire-footer">
+                    <button type="button" class="questionnaire-btn cancel" onclick="closeQuestionnaire()">
+                        <i class="fas fa-times"></i> إلغاء
+                    </button>
+                    <button type="button" class="questionnaire-btn submit" onclick="submitQuestionnaire()">
+                        <i class="fas fa-check"></i> تأكيد وإرسال الطلب
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Popup for Walker Info -->
+    <div id="walkerModal" class="modal">
+        <div class="modal-content" id="modalContent">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- المحتوى سيتم تعبئته بالجافاسكريبت -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p style="opacity: 0.8; margin-bottom: 1rem;">نقدم أفضل رعاية لكلابك بثقة وأمان</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-section">
+                <h4>الخدمات</h4>
+                <a href="services.html#walking">المشي مع الكلاب</a>
+                <a href="services.html#visits">الزيارات المنزلية</a>
+                <a href="services.html#boarding">المبيت</a>
+            </div>
+            <div class="footer-section">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-phone"></i> ٠٧٨٩١٦٥٣٧٢</p>
+                <p><i class="fas fa-envelope"></i> info@pawsomecare.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> عمان، الأردن</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Loving Homes - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+        // بيانات مقدمي الخدمة كاملة مع التفاصيل
+        const walkersDatabase = {
+            walking: [
+                {
+                    id: 'ahmed',
+                    name: 'أحمد محمد',
+                    location: 'عمان - جبل عمان',
+                    rating: 5.0,
+                    reviews: 128,
+                    experience: 3,
+                    services: ['walking', 'visits'],
+                    price: 16,
+                    image: 'https://i.pravatar.cc/150?img=3',
+                    badge: 'متميز',
+                    arrivalTime: '١٥-٢٠ دقيقة',
+                    bio: 'خبير في التعامل مع جميع أنواع الكلاب. حاصل على شهادة في تدريب الكلاب وخبرة في رعاية الكلاب الكبيرة. أقدم خدمات المشي والزيارات المنزلية بحب واهتمام.'
+                },
+                {
+                    id: 'khaled',
+                    name: 'خالد الرواشدة',
+                    location: 'عمان - الصويفية',
+                    rating: 4.8,
+                    reviews: 95,
+                    experience: 3,
+                    services: ['walking'],
+                    price: 14,
+                    image: 'https://i.pravatar.cc/150?img=8',
+                    badge: null,
+                    arrivalTime: '١٠-١٥ دقيقة',
+                    bio: 'شاب رياضي محب للكلاب. أقدم جولات مشي طويلة للكلاب النشيطة. متفرغ تماماً لرعاية الكلاب.'
+                },
+                {
+                    id: 'yousef',
+                    name: 'يوسف عبيدات',
+                    location: 'عمان - الشميساني',
+                    rating: 5.0,
+                    reviews: 156,
+                    experience: 5,
+                    services: ['walking'],
+                    price: 18,
+                    image: 'https://i.pravatar.cc/150?img=53',
+                    badge: 'خبير مشي',
+                    arrivalTime: '٢٠-٢٥ دقيقة',
+                    bio: 'مدرب كلبات محترف. أستخدم تقنيات حديثة في المشي والتدريب. كلبي معي منذ ٥ سنوات.'
+                },
+                {
+                    id: 'moath',
+                    name: 'معاذ الزبن',
+                    location: 'عمان - دابوق',
+                    rating: 4.7,
+                    reviews: 67,
+                    experience: 2,
+                    services: ['walking'],
+                    price: 13,
+                    image: 'https://i.pravatar.cc/150?img=57',
+                    badge: 'رياضي',
+                    arrivalTime: '١٠-١٢ دقيقة',
+                    bio: 'رياضي وأحب الجري مع الكلاب. أقدم جولات صباحية ومسائية بمرونة عالية.'
+                }
+            ],
+            visits: [
+                {
+                    id: 'dina',
+                    name: 'دينا العزة',
+                    location: 'عمان - عبدون',
+                    rating: 5.0,
+                    reviews: 112,
+                    experience: 4,
+                    services: ['visits'],
+                    price: 20,
+                    image: 'https://i.pravatar.cc/150?img=31',
+                    badge: 'مفضلة',
+                    arrivalTime: '١٥-٢٠ دقيقة',
+                    bio: 'أخصائية رعاية منزلية. أقدم زيارات منزلية مع العناية الكاملة بالكلب. متخصصة في إعطاء الأدوية والعناية الخاصة.'
+                },
+                {
+                    id: 'rana',
+                    name: 'رنا الصمادي',
+                    location: 'عمان - تلاع العلي',
+                    rating: 4.9,
+                    reviews: 89,
+                    experience: 3,
+                    services: ['visits'],
+                    price: 18,
+                    image: 'https://i.pravatar.cc/150?img=33',
+                    badge: 'لطيفة',
+                    arrivalTime: '١٠-١٥ دقيقة',
+                    bio: 'أحب الكلاب وأعتني بها كأنها عائلتي. أقدم زيارات منزلية مع وقت للعب والتدليل.'
+                },
+                {
+                    id: 'heba',
+                    name: 'هبة الطراونة',
+                    location: 'عمان - المدينة الرياضية',
+                    rating: 4.8,
+                    reviews: 134,
+                    experience: 5,
+                    services: ['visits'],
+                    price: 19,
+                    image: 'https://i.pravatar.cc/150?img=35',
+                    badge: 'خبيرة رعاية',
+                    arrivalTime: '٢٠-٢٥ دقيقة',
+                    bio: 'خبرة ٥ سنوات في رعاية الكلاب. أقدم تقارير يومية بالصور والفيديو. متخصصة في رعاية الكلاب الكبيرة.'
+                },
+                {
+                    id: 'saja',
+                    name: 'سجى القيسي',
+                    location: 'عمان - خلدا',
+                    rating: 5.0,
+                    reviews: 78,
+                    experience: 3,
+                    services: ['visits'],
+                    price: 17,
+                    image: 'https://i.pravatar.cc/150?img=44',
+                    badge: 'مبتسمة',
+                    arrivalTime: '١٠-١٥ دقيقة',
+                    bio: 'كلبي "لولو" هو مصدر إلهامي. أقدم زيارات منزلية مليئة بالحب والاهتمام. مرنة في المواعيد.'
+                }
+            ],
+            boarding: [
+                {
+                    id: 'ziad',
+                    name: 'زياد العتوم',
+                    location: 'عمان - الدوار السابع',
+                    rating: 5.0,
+                    reviews: 203,
+                    experience: 7,
+                    services: ['boarding'],
+                    price: 30,
+                    image: 'https://i.pravatar.cc/150?img=61',
+                    badge: 'VIP',
+                    arrivalTime: '٢٥-٣٠ دقيقة',
+                    bio: 'منزل مستقل بحديقة واسعة. أقدم خدمة المبيت الفاخرة مع رعاية متكاملة. متخصص في استقبال الكلاب الكبيرة.'
+                },
+                {
+                    id: 'lena',
+                    name: 'لينا الخصاونة',
+                    location: 'عمان - دابوق',
+                    rating: 4.9,
+                    reviews: 167,
+                    experience: 5,
+                    services: ['boarding'],
+                    price: 28,
+                    image: 'https://i.pravatar.cc/150?img=49',
+                    badge: 'فندق 5 نجوم',
+                    arrivalTime: '١٥-٢٠ دقيقة',
+                    bio: 'منزل مع حديقة مسورة. أستقبل كلباً واحداً فقط لكل إقامة لضمان الراحة. أقدم عناية خاصة وتقارير يومية.'
+                },
+                {
+                    id: 'ibrahim',
+                    name: 'إبراهيم بني هاني',
+                    location: 'عمان - الصويفية',
+                    rating: 4.8,
+                    reviews: 145,
+                    experience: 6,
+                    services: ['boarding'],
+                    price: 25,
+                    image: 'https://i.pravatar.cc/150?img=67',
+                    badge: 'منزل كبير',
+                    arrivalTime: '٢٠-٢٥ دقيقة',
+                    bio: 'منزل واسع مع حديقة كبيرة. أستقبل الكلاب الصديقة. رعاية ٢٤ ساعة مع جولات مشي يومية.'
+                },
+                {
+                    id: 'randa',
+                    name: 'رندة شويات',
+                    location: 'عمان - عبدون',
+                    rating: 5.0,
+                    reviews: 98,
+                    experience: 4,
+                    services: ['boarding'],
+                    price: 32,
+                    image: 'https://i.pravatar.cc/150?img=32',
+                    badge: 'حديقة واسعة',
+                    arrivalTime: '١٠-١٥ دقيقة',
+                    bio: 'منزل مع حديقة كبيرة مسورة. متخصصة في رعاية الكلاب الصغيرة والمتوسطة. أقدم عناية فاخرة.'
+                }
+            ],
+            all: [
+                {
+                    id: 'osama',
+                    name: 'أسامة ملكاوي',
+                    location: 'عمان - جبل اللويبدة',
+                    rating: 5.0,
+                    reviews: 312,
+                    experience: 8,
+                    services: ['walking', 'visits', 'boarding'],
+                    price: 25,
+                    image: 'https://i.pravatar.cc/150?img=13',
+                    badge: 'خبير شامل',
+                    arrivalTime: '١٥-٢٠ دقيقة',
+                    bio: 'خبير في جميع خدمات رعاية الكلاب. مدرب معتمد مع أكثر من ٨ سنوات خبرة. أقدم خدمات متكاملة لعملائي.'
+                },
+                {
+                    id: 'mayson',
+                    name: 'ميسون القضاه',
+                    location: 'عمان - الشميساني',
+                    rating: 4.9,
+                    reviews: 187,
+                    experience: 6,
+                    services: ['walking', 'visits'],
+                    price: 22,
+                    image: 'https://i.pravatar.cc/150?img=42',
+                    badge: 'محترفة',
+                    arrivalTime: '١٠-١٥ دقيقة',
+                    bio: 'محترفة في رعاية الكلاب. أقدم خدمات المشي والزيارات المنزلية باحترافية عالية. كلبي "ماكس" يساعدني أحياناً.'
+                },
+                {
+                    id: 'hesham',
+                    name: 'هشام العجلوني',
+                    location: 'عمان - خلدا',
+                    rating: 4.8,
+                    reviews: 156,
+                    experience: 5,
+                    services: ['visits', 'boarding'],
+                    price: 24,
+                    image: 'https://i.pravatar.cc/150?img=22',
+                    badge: 'موثوق',
+                    arrivalTime: '٢٠-٢٥ دقيقة',
+                    bio: 'موثوق ومضمون. أقدم خدمات الزيارات المنزلية والمبيت مع رعاية متكاملة. أحب الكلاب وأعتني بها.'
+                }
+            ]
+        };
+
+        let selectedWalkerId = null;
+        let currentServiceType = 'all';
+
+        // إظهار/إخفاء حقل تفاصيل الأدوية
+        document.addEventListener('DOMContentLoaded', function() {
+            const medYes = document.getElementById('medYes');
+            const medNo = document.getElementById('medNo');
+            const medDetails = document.getElementById('medicationDetails');
+            
+            if (medYes && medNo) {
+                medYes.addEventListener('change', function() {
+                    medDetails.style.display = 'block';
+                });
+                
+                medNo.addEventListener('change', function() {
+                    medDetails.style.display = 'none';
+                });
+            }
+        });
+
+        function displayWalkers(serviceType) {
+            const grid = document.getElementById('walkersGrid');
+            const walkers = walkersDatabase[serviceType] || walkersDatabase.all;
+            currentServiceType = serviceType;
+            
+            let html = '';
+            walkers.forEach(walker => {
+                const stars = '★'.repeat(Math.floor(walker.rating)) + (walker.rating % 1 ? '½' : '');
+                const tags = walker.services.map(s => {
+                    if(s === 'walking') return '<span class="service-tag walking">🚶 المشي</span>';
+                    if(s === 'visits') return '<span class="service-tag visits">🏠 زيارة</span>';
+                    return '<span class="service-tag boarding">🛏️ مبيت</span>';
+                }).join('');
+                
+                html += `
+                    <div class="walker-card ${selectedWalkerId === walker.id ? 'selected' : ''}" onclick="showWalkerModal('${walker.id}')">
+                        ${walker.badge ? `<div class="walker-badge">${walker.badge}</div>` : ''}
+                        <img src="${walker.image}" class="walker-img">
+                        <h3>${walker.name}</h3>
+                        <div class="walker-location"><i class="fas fa-map-marker-alt"></i> ${walker.location}</div>
+                        <div class="rating">${stars} <span>(${walker.rating})</span></div>
+                        <div class="experience"><i class="fas fa-briefcase"></i> خبرة ${walker.experience} سنوات</div>
+                        <div class="services-offered">${tags}</div>
+                        <div class="price">${walker.price} د.أ <small>/ الساعة</small></div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+            
+            // تحديث عنوان الصفحة
+            const titles = { walking:'🚶 المشي مع الكلاب', visits:'🏠 الزيارات المنزلية', boarding:'🛏️ المبيت', all:'جميع الخدمات' };
+            document.querySelector('.page-title h1').innerHTML = `مقدمو خدمة ${titles[serviceType]}`;
+            document.querySelector('.page-title p').innerHTML = `اختر مقدم الخدمة المناسب لكلبك من بين ${walkers.length} مقدم خدمة`;
+        }
+
+        function showWalkerModal(walkerId) {
+            // البحث عن مقدم الخدمة في جميع الخدمات
+            let walker = null;
+            for (let service in walkersDatabase) {
+                const found = walkersDatabase[service].find(w => w.id === walkerId);
+                if (found) {
+                    walker = found;
+                    break;
+                }
+            }
+            
+            if (!walker) return;
+            
+            const stars = '★'.repeat(Math.floor(walker.rating)) + (walker.rating % 1 ? '½' : '');
+            const servicesList = walker.services.map(s => {
+                if(s === 'walking') return 'المشي';
+                if(s === 'visits') return 'الزيارات المنزلية';
+                return 'المبيت';
+            }).join(' · ');
+            
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <img src="${walker.image}" class="modal-walker-img">
+                <h2>${walker.name}</h2>
+                
+                <div class="modal-rating">
+                    ${stars} (${walker.rating}) · <span>${walker.reviews} تقييم</span>
+                </div>
+                
+                <div class="modal-info">
+                    <div class="modal-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="label">الموقع:</span>
+                        <span class="value">${walker.location}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="label">وقت الوصول:</span>
+                        <span class="value">${walker.arrivalTime}</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-briefcase"></i>
+                        <span class="label">الخبرة:</span>
+                        <span class="value">${walker.experience} سنوات</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-tag"></i>
+                        <span class="label">السعر:</span>
+                        <span class="value" style="color: #FF4A4A; font-weight: 600;">${walker.price} د.أ / الساعة</span>
+                    </div>
+                    <div class="modal-info-item">
+                        <i class="fas fa-dog"></i>
+                        <span class="label">الخدمات:</span>
+                        <span class="value">${servicesList}</span>
+                    </div>
+                </div>
+                
+                <div class="modal-bio">
+                    <strong>نبذة تعريفية</strong>
+                    <p>${walker.bio}</p>
+                </div>
+                
+                <div class="modal-footer">
+                    <button class="modal-btn select" onclick="selectWalkerFromModal('${walker.id}')">
+                        <i class="fas fa-check-circle"></i> اختر هذا المقدم
+                    </button>
+                    <button class="modal-btn close" onclick="closeModal()">
+                        <i class="fas fa-times"></i> إغلاق
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('walkerModal').style.display = 'block';
+        }
+
+        function selectWalkerFromModal(walkerId) {
+            selectedWalkerId = walkerId;
+            
+            // إعادة عرض مقدمي الخدمة لتحديث التحديد
+            displayWalkers(currentServiceType);
+            
+            // تحديث نص زر التأكيد
+            updateConfirmButton();
+            
+            // إغلاق المودال
+            closeModal();
+        }
+
+        function updateConfirmButton() {
+            const confirmBtn = document.querySelector('.confirm-booking-btn');
+            if (selectedWalkerId) {
+                confirmBtn.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    تأكيد الحجز مع المقدم المختار
+                    <small>مقدم الخدمة: ${getSelectedWalkerName()}</small>
+                `;
+            } else {
+                confirmBtn.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    تأكيد الحجز
+                    <small>اختر مقدم الخدمة أولاً</small>
+                `;
+            }
+        }
+
+        function getSelectedWalkerName() {
+            for (let service in walkersDatabase) {
+                const walker = walkersDatabase[service].find(w => w.id === selectedWalkerId);
+                if (walker) return walker.name;
+            }
+            return '';
+        }
+
+        function openQuestionnaire() {
+            if (!selectedWalkerId) {
+                // إظهار رسالة للمستخدم
+                const messageDiv = document.getElementById('noSelectionMessage');
+                messageDiv.style.display = 'inline-block';
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+                return;
+            }
+            
+            // فتح نافذة الأسئلة
+            document.getElementById('questionnaireModal').style.display = 'block';
+        }
+
+        function closeQuestionnaire() {
+            document.getElementById('questionnaireModal').style.display = 'none';
+        }
+
+        function submitQuestionnaire() {
+            // التحقق من الحقول المطلوبة
+            const requiredFields = ['dogWeight', 'dogSize', 'dogAge', 'dogGender', 'dogSocial', 'dogHumanSocial'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const element = document.getElementById(field);
+                if (!element.value) {
+                    element.style.borderColor = '#FF4A4A';
+                    isValid = false;
+                } else {
+                    element.style.borderColor = '#e0e0e0';
+                }
+            });
+            
+            // التحقق من اختيار التدريب
+            const trainingSelected = document.querySelector('input[name="dogTraining"]:checked');
+            if (!trainingSelected) {
+                isValid = false;
+                alert('الرجاء اختيار مستوى تدريب الكلب');
+            }
+            
+            // التحقق من اختيار الأدوية
+            const medicationSelected = document.querySelector('input[name="dogMedication"]:checked');
+            if (!medicationSelected) {
+                isValid = false;
+                alert('الرجاء تحديد ما إذا كان الكلب يتناول أدوية');
+            }
+            
+            if (!isValid) {
+                alert('الرجاء تعبئة جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // العثور على بيانات مقدم الخدمة المختار
+            let selectedWalker = null;
+            for (let service in walkersDatabase) {
+                const walker = walkersDatabase[service].find(w => w.id === selectedWalkerId);
+                if (walker) {
+                    selectedWalker = walker;
+                    break;
+                }
+            }
+            
+            if (selectedWalker) {
+                // جمع بيانات النموذج
+                const questionnaireData = {
+                    dogWeight: document.getElementById('dogWeight').value,
+                    dogSize: document.getElementById('dogSize').value,
+                    dogAge: document.getElementById('dogAge').value,
+                    dogGender: document.getElementById('dogGender').value,
+                    dogSocial: document.getElementById('dogSocial').value,
+                    dogHumanSocial: document.getElementById('dogHumanSocial').value,
+                    dogTraining: document.querySelector('input[name="dogTraining"]:checked')?.value,
+                    fears: [],
+                    medication: document.querySelector('input[name="dogMedication"]:checked')?.value,
+                    medicationDetails: document.getElementById('medicationDetailsText')?.value || '',
+                    healthIssues: document.getElementById('healthIssues').value
+                };
+                
+                // جمع المخاوف المحددة
+                document.querySelectorAll('#fear_loud:checked, #fear_strangers:checked, #fear_otherDogs:checked, #pulls_leash:checked, #jumps:checked, #barks:checked').forEach(cb => {
+                    questionnaireData.fears.push(cb.id);
+                });
+                
+                // تخزين جميع البيانات
+                localStorage.setItem('selectedWalker', selectedWalker.name);
+                localStorage.setItem('selectedWalkerId', selectedWalker.id);
+                localStorage.setItem('selectedWalkerPrice', selectedWalker.price);
+                localStorage.setItem('questionnaireData', JSON.stringify(questionnaireData));
+                
+                // إغلاق نافذة الأسئلة
+                closeQuestionnaire();
+                
+                // إظهار رسالة النجاح
+                showSuccessMessage(selectedWalker.name);
+            }
+        }
+
+        // دالة إظهار رسالة النجاح
+        function showSuccessMessage(walkerName) {
+            // إنشاء عنصر الرسالة
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'success-message';
+            messageDiv.innerHTML = `
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="success-content">
+                    <h3>تم إرسال طلبك بنجاح! ✅</h3>
+                    <p>تم إرسال طلب الحجز إلى <strong>${walkerName}</strong></p>
+                    <p class="success-note">سيتم التواصل معك قريباً لتأكيد الموعد</p>
+                </div>
+                <button class="success-close" onclick="this.parentElement.remove(); document.querySelector('.success-overlay').remove();">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // إضافة التنسيقات (إذا لم تكن مضافة مسبقاً)
+            if (!document.getElementById('successStyles')) {
+                const style = document.createElement('style');
+                style.id = 'successStyles';
+                style.textContent = `
+                    .success-message {
+                        position: fixed;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                        background: white;
+                        padding: 2.5rem;
+                        border-radius: 30px;
+                        box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+                        z-index: 4000;
+                        display: flex;
+                        align-items: center;
+                        gap: 2rem;
+                        max-width: 500px;
+                        width: 90%;
+                        animation: slideInSuccess 0.5s ease;
+                        border: 4px solid #FF4A4A;
+                        direction: rtl;
+                    }
+                    
+                    @keyframes slideInSuccess {
+                        from {
+                            opacity: 0;
+                            transform: translate(-50%, -30%);
+                        }
+                        to {
+                            opacity: 1;
+                            transform: translate(-50%, -50%);
+                        }
+                    }
+                    
+                    .success-icon {
+                        background: linear-gradient(135deg, #4CAF50, #45a049);
+                        width: 80px;
+                        height: 80px;
+                        border-radius: 50%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        animation: pulse 1s infinite;
+                    }
+                    
+                    .success-icon i {
+                        font-size: 3rem;
+                        color: white;
+                    }
+                    
+                    .success-content {
+                        flex: 1;
+                    }
+                    
+                    .success-content h3 {
+                        color: #2C3E50;
+                        font-size: 1.5rem;
+                        margin-bottom: 0.5rem;
+                    }
+                    
+                    .success-content p {
+                        color: #666;
+                        margin-bottom: 0.3rem;
+                        font-size: 1.1rem;
+                    }
+                    
+                    .success-content strong {
+                        color: #FF4A4A;
+                        font-weight: 700;
+                    }
+                    
+                    .success-note {
+                        font-size: 0.9rem !important;
+                        color: #999 !important;
+                        margin-top: 0.5rem !important;
+                    }
+                    
+                    .success-close {
+                        position: absolute;
+                        top: 1rem;
+                        left: 1rem;
+                        background: #f5f5f5;
+                        border: none;
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.3s;
+                    }
+                    
+                    .success-close:hover {
+                        background: #FF4A4A;
+                        color: white;
+                        transform: rotate(90deg);
+                    }
+                    
+                    .success-close i {
+                        font-size: 1.2rem;
+                    }
+                    
+                    @keyframes pulse {
+                        0% {
+                            transform: scale(1);
+                        }
+                        50% {
+                            transform: scale(1.1);
+                        }
+                        100% {
+                            transform: scale(1);
+                        }
+                    }
+                    
+                    .success-overlay {
+                        position: fixed;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background: rgba(0,0,0,0.5);
+                        backdrop-filter: blur(5px);
+                        z-index: 3999;
+                        animation: fadeIn 0.3s ease;
+                    }
+                    
+                    @keyframes fadeIn {
+                        from { opacity: 0; }
+                        to { opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // إنشاء overlay
+            const overlay = document.createElement('div');
+            overlay.className = 'success-overlay';
+            overlay.onclick = () => {
+                messageDiv.remove();
+                overlay.remove();
+            };
+            
+            // إضافة للصفحة
+            document.body.appendChild(overlay);
+            document.body.appendChild(messageDiv);
+            
+            // إغلاق تلقائي بعد 3 ثواني (بدون توجيه)
+            setTimeout(() => {
+                if (document.body.contains(messageDiv)) {
+                    messageDiv.remove();
+                    overlay.remove();
+                }
+            }, 3000);
+        }
+
+        function closeModal() {
+            document.getElementById('walkerModal').style.display = 'none';
+        }
+
+        function applyFilters() {
+            const service = document.getElementById('serviceFilter').value;
+            displayWalkers(service);
+        }
+
+        // تحميل الصفحة
+        window.onload = function() {
+            const savedService = localStorage.getItem('bookingService') || 'all';
+            document.getElementById('serviceFilter').value = savedService;
+            displayWalkers(savedService);
+            
+            // التحقق من وجود مقدم خدمة مختار مسبقاً
+            const savedWalkerId = localStorage.getItem('selectedWalkerId');
+            if (savedWalkerId) {
+                selectedWalkerId = savedWalkerId;
+                updateConfirmButton();
+            }
+        }
+
+        // إغلاق المودال عند النقر خارج المحتوى
+        window.onclick = function(event) {
+            const modal = document.getElementById('walkerModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+            
+            const questionnaireModal = document.getElementById('questionnaireModal');
+            if (event.target === questionnaireModal) {
+                closeQuestionnaire();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes - الرئيسية</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #2C3E50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header بسيط */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #FF4A4A;
+        }
+
+        .logo span {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2C3E50;
+        }
+
+        .logo span span {
+            color: #FF4A4A;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2C3E50;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #FF4A4A;
+        }
+
+        .nav-links .login-btn {
+            background-color: #FF4A4A;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links .login-btn:hover {
+            background-color: #e03e3e;
+            color: white;
+        }
+
+        /* Hero Section - ترحيبي وبسيط */
+        .hero {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: url('https://images.unsplash.com/photo-1552053831-71594a27632d?w=1200&auto=format') center/cover fixed;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,74,74,0.9), rgba(44,62,80,0.9));
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            color: white;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero-content h1 span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-top: 0.5rem;
+            opacity: 0.95;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Search Box - الشريط البسيط */
+        .search-box {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 2rem;
+        }
+
+        .search-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-field {
+            text-align: right;
+        }
+
+        .search-field label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: #2C3E50;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: right;
+        }
+
+        .search-field label i {
+            color: #FF4A4A;
+            margin-left: 0.5rem;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background-color: #F7F9FC;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            outline: none;
+            border-color: #FF4A4A;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(255,74,74,0.1);
+        }
+
+        .search-field input::placeholder {
+            color: #999;
+            font-size: 1rem;
+        }
+
+        /* Dual Buttons - الزرين */
+        .dual-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .btn-primary {
+            flex: 1;
+            max-width: 280px;
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-red {
+            background: linear-gradient(135deg, #FF4A4A, #ff6b6b);
+            color: white;
+        }
+
+        .btn-blue {
+            background: linear-gradient(135deg, #2C3E50, #1e2b37);
+            color: white;
+        }
+
+        .btn-primary i {
+            font-size: 1.8rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .btn-primary small {
+            font-size: 0.9rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Stats Section - أرقام بسيطة */
+        .stats {
+            padding: 3rem 2rem;
+            background: white;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #FF4A4A;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #2C3E50;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Quick Preview - معاينة سريعة */
+        .quick-preview {
+            padding: 3rem 2rem;
+            background: #F7F9FC;
+            text-align: center;
+        }
+
+        .quick-preview h2 {
+            color: #2C3E50;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .quick-preview h2 span {
+            color: #FF4A4A;
+        }
+
+        .preview-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .preview-link {
+            text-decoration: none;
+            color: #2C3E50;
+            padding: 0.8rem 2rem;
+            border: 2px solid #2C3E50;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .preview-link:hover {
+            background-color: #2C3E50;
+            color: white;
+        }
+
+        .preview-link i {
+            color: #FF4A4A;
+        }
+
+        .preview-link:hover i {
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2C3E50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #FF4A4A;
+        }
+
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ffffff20;
+            opacity: 0.8;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content h1 span {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .search-fields {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .dual-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary {
+                max-width: 100%;
+                width: 100%;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .preview-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .highlight {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header بسيط -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-paw"></i>
+                <span>Pawsome <span>Care</span></span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+                <a href="#" class="login-btn">تسجيل الدخول</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section - ترحيبي وبسيط -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>
+                    أهلاً بك في Loving Homes
+                    <span>عيلتك الثانية لكلبك</span>
+                </h1>
+                <p>
+                    نوفرلك أفضل مقدمي خدمات المشي والرعاية لكلابك، بثقة وأمان وسرعة
+                </p>
+                
+                <!-- شريط البحث البسيط -->
+                <div class="search-box">
+                    <div class="search-fields">
+                        <div class="search-field">
+                            <label><i class="fas fa-map-marker-alt"></i> موقعك</label>
+                            <input type="text" id="location" placeholder="مثال: عمان، الأردن" value="عمان، الأردن">
+                        </div>
+                        <div class="search-field">
+                            <label><i class="fas fa-dog"></i> نوع الخدمة</label>
+                            <select id="serviceType">
+                                <option value="walking">المشي مع الكلاب</option>
+                                <option value="visits">الزيارات المنزلية</option>
+                                <option value="boarding">المبيت</option>
+                                <option value="all">جميع الخدمات</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- الزرين الرئيسيين -->
+                    <div class="dual-buttons">
+                        <button class="btn-primary btn-red" onclick="handleInstantBooking()">
+                            <i class="fas fa-bolt"></i>
+                            احجز الآن
+                            <small>خدمة فورية</small>
+                        </button>
+                        <button class="btn-primary btn-blue" onclick="handleChooseWalker()">
+                            <i class="fas fa-search"></i>
+                            اختر مقدم خدمة
+                            <small>تصفح الملفات الشخصية</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- أرقام بسيطة -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number">+500</div>
+                <div class="stat-label">مقدم خدمة موثوق</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+10,000</div>
+                <div class="stat-label">كلب سعيد</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+50,000</div>
+                <div class="stat-label">مشية آمنة</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معاينة سريعة -->
+    <section class="quick-preview">
+        <h2>اكتشف <span>المزيد</span></h2>
+        <div class="preview-buttons">
+            <a href="services.html" class="preview-link">
+                <i class="fas fa-shoe-prints"></i> خدماتنا
+            </a>
+            <a href="choose-walker.html" class="preview-link">
+                <i class="fas fa-users"></i> مقدمي الخدمة
+            </a>
+            <a href="contact.html" class="preview-link">
+                <i class="fas fa-headset"></i> تواصل معنا
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer بسيط -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Loving Homes</h4>
+                <p style="opacity: 0.8; margin-bottom: 1rem;">نقدم أفضل رعاية لكلابك بثقة وأمان</p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <a href="index.html">الرئيسية</a>
+                <a href="services.html">الخدمات</a>
+                <a href="choose-walker.html">مقدمو الخدمة</a>
+                <a href="contact.html">تواصل معنا</a>
+            </div>
+            <div class="footer-section">
+                <h4>الخدمات</h4>
+                <a href="services.html#walking">المشي مع الكلاب</a>
+                <a href="services.html#visits">الزيارات المنزلية</a>
+                <a href="services.html#boarding">المبيت</a>
+            </div>
+            <div class="footer-section">
+                <h4>معلومات الاتصال</h4>
+                <p><i class="fas fa-phone"></i> ٠٧٨٩١٦٥٣٧٢</p>
+                <p><i class="fas fa-envelope"></i> qusykurkar66@gmail.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> عمان، الأردن</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Loving Homes - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script>
+      // دالة معالجة الضغط على زر "احجز الآن"
+function handleInstantBooking() {
+    const location = document.getElementById('location').value;
+    const serviceType = document.getElementById('serviceType').value;
+    
+    // تخزين البيانات
+    localStorage.setItem('bookingLocation', location);
+    localStorage.setItem('bookingService', serviceType);
+    localStorage.setItem('bookingType', 'instant');
+    
+    // التوجيه المباشر بدون رسالة
+    window.location.href = 'instant-booking.html';
+}
+       // دالة معالجة الضغط على زر "اختر مقدم خدمة"
+function handleChooseWalker() {
+    const location = document.getElementById('location').value;
+    const serviceType = document.getElementById('serviceType').value;
+    
+    // تخزين البيانات
+    localStorage.setItem('searchLocation', location);
+    localStorage.setItem('bookingService', serviceType); // نفس المفتاح المستخدم في الحجز
+    
+    // التوجيه المباشر بدون رسالة
+    window.location.href = 'choose-walker.html';
+}
+        // إضافة تأثير ترحيبي
+        window.addEventListener('load', function() {
+            console.log('مرحباً بك في Loving Homes!');
+        });
+    </script>
+</body>
+</html>
